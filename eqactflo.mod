@@ -1,5 +1,5 @@
 *++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-* Copyright (C) 2000-2023 Energy Technology Systems Analysis Programme (ETSAP)
+* Copyright (C) 2000-2026 Energy Technology Systems Analysis Programme (ETSAP)
 * This file is part of the IEA-ETSAP TIMES model generator, licensed
 * under the GNU General Public License v3.0 (see file NOTICE-GPLv3.txt).
 *=============================================================================*
@@ -11,14 +11,13 @@
 *-----------------------------------------------------------------------------
 *$ONLISTING
 * adjust so VAR_FLO only when not IRE (or STG)
-*  EQ_ACTFLO(RTP_VINTYR(R,V,T,P),S)$((RP_FLO(R,P) + RP_IRE(R,P)) * PRC_TS(R,P,S)
    %EQ%_ACTFLO(RTP_VINTYR(%R_V_T%,P),S %SWT%)$(PRC_TS(R,P,S) *
-$IF %REDUCE% == 'YES'                               (NOT RTPS_OFF(R,T,P,S)) *
-                                                    PRC_ACT(R,P)) ..
+$IF %REDUCE% == 'YES'                          (NOT RTPS_OFF(R,T,P,S)) *
+                                               PRC_ACT(R,P)) ..
 
       %VAR%_ACT(R,V,T,P,S %SOW%)$RTP_VARA(R,T,P)
 
-  =E=
+   =E=
 
 * handle both regular and IRE processes
 * need to ensure that said commodity handled in current timeslice
@@ -28,4 +27,12 @@ $IF %REDUCE% == 'YES'                               (NOT RTPS_OFF(R,T,P,S)) *
                             %VAR%_IRE(R,V,T,P,C,S,IE %SOW%))$RP_IRE(R,P)
                          ) / PRC_ACTFLO(R,V,P,C)
        );
+*------------------------------------------------------------------------------
+* Performance patch for variable index order of IRE, FLO, SIN & SOUT
+   EQN_CORDIX$G_CORD..
+     SUM((RTP_VINTYR(%R_V_T%,P),RTPCS_VARF(R,T,P,C,S),RPC_IRE(RPC_PG(PRC_ACT(R,P),C),IE)%SWT%), %VAR%_IRE(R,V,T,P,C,S,IE%SOW%)*eps)$MOD(G_CORD,2) +
+     SUM((RTP_VINTYR(%R_V_T%,P),RTPCS_VARF(R,T,P,C,S)%SWT%)$KEEP_FLOF(R,P,C), %VAR%_FLO(R,V,T,P,C,S%SOW%)*eps) +
+     SUM((RTP_VINTYR(%R_V_T%,P),TOP(RPC_STG(R,P,C),IO),RPCS_VAR(R,P,C,S)%SWT%),
+       (%VAR%_SIN(R,V,T,P,C,S%SOW%)$IPS(IO)+%VAR%_SOUT(R,V,T,P,C,S%SOW%)$(NOT IPS(IO)))*eps)$(G_CORD>3)
+   =N= 0;
 *$OFFLISTING

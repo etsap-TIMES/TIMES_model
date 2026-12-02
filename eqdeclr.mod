@@ -1,5 +1,5 @@
 *++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-* Copyright (C) 2000-2024 Energy Technology Systems Analysis Programme (ETSAP)
+* Copyright (C) 2000-2026 Energy Technology Systems Analysis Programme (ETSAP)
 * This file is part of the IEA-ETSAP TIMES model generator, licensed
 * under the GNU General Public License v3.0 (see file NOTICE-GPLv3.txt).
 *=============================================================================*
@@ -9,7 +9,6 @@
 *GaG Questions/Comments:
 *   - declare all equations so that restarting changed models will work
 *-----------------------------------------------------------------------------
-*-----------------------------------------------------------------------------
   EQUATIONS
 *-----------------------------------------------------------------------------
 * Objective Function & Components
@@ -17,12 +16,13 @@ $IFI %MACRO%==YES $GOTO MACROBJ
 *-----------------------------------------------------------------------------
 * Overall OBJ linear combination of the regional objs (which are built from rest)
     EQ_OBJ 				'Overall Objective Function'
+    EQN_CORDIX 				'Optional patch for flow variable index order (=N=)'
 
 * OBJ cost components
    %EQ%_OBJELS(R,BD,CUR %SWD%)		'Costs of elastic demands'
    %EQ%_OBJFIX(R,CUR %SWD%) 		'Fixed Costs'
    %EQ%_OBJINV(R,CUR %SWD%) 		'Investment component'
-   %EQ%_OBJSALV(R,CUR %SWD%) 		'Salvage'
+   %EQ%_OBJSALV(R,CUR %SWD%) 		'Salvage values'
    %EQ%_OBJVAR(R,CUR %SWD%) 		'Variable operating costs'
    %EQ%_OBJDAM(R,CUR %SWD%) 		'Damage costs'
 

@@ -3274,3 +3274,20 @@ pp_chp.mod    : (2)
 coef_obj.mod  : (2)
 pp_qack.mod   : (1)
 prepret.dsc   : (2)
+
+-----------------------------------------------------------------------------------------
+TIMES Version 4.9.9
+-----------------------------------------------------------------------------------------
+Date: 2-Dec-2026 [AL]: Maintenence release
+1) Implemented AI-suggested GAMS performance patch
+
+Modified files: (reason)
+initsys.mod   : Increased version number to 4.9.9
+globals.def   : (1)
+coef_ptr.mod  : (1)
+eqdeclr.mod   : (1)
+eqactflo.mod  : (1)
+mod_equa.mod  : (1)
+mod_equa.tm   : (1)
+rptmisc.rpt   : (1)
+solputta.ans  : (1)

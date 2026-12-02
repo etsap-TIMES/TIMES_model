@@ -1,5 +1,5 @@
 *++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-* Copyright (C) 2000-2024 Energy Technology Systems Analysis Programme (ETSAP)
+* Copyright (C) 2000-2026 Energy Technology Systems Analysis Programme (ETSAP)
 * This file is part of the IEA-ETSAP TIMES model generator, licensed
 * under the GNU General Public License v3.0 (see file NOTICE-GPLv3.txt).
 *=============================================================================*
@@ -51,4 +51,14 @@
   RPCC_FFUNC(R,P,CG,C)$(RC(R,C)$(NOT RPC(R,P,C))) = NO;
 
 * Free memory
-  OPTION CLEAR=CG_GRP,CLEAR=RP_GRP,CLEAR=CGTEST,CLEAR=CGTES2;
+  OPTION CLEAR=CG_GRP,CLEAR=RP_GRP,CLEAR=KEEP_FLOF,CLEAR=CGTEST,CLEAR=CGTES2;
+*------------------------------------------------------------------------------
+* Tune ordering flow variable indexes (default with ad-hoc thresholds)
+$ SETGLOBAL ONCOLORD 0.5
+$ EVAL ONCOLORD IFTHEN(%ONCOLORD%-0.5,(SIGN(%ONCOLORD%)-0.5)*30,0)
+  G_CORD$SIGN(%ONCOLORD%) = MAX(0,%ONCOLORD%);
+  IF(G_CORD, KEEP_FLOF(RPC(RP_STD,C))$(NOT RPC_EMIS(RPC)+RPC_FFUNC(RPC)+RPC_ACT(RPC)) = YES);
+  IF(ROUND(G_CORD)=1, CNT=SQRT(CARD(R))*2E4;
+    G_CORD = SUM(PRC_TS(RP_IRE(R,P),S),2) > CNT;
+    IF(SUM(RPCS_VAR(KEEP_FLOF,S),1)$CARD(RPC_ACT) > CNT, G_CORD=G_CORD+2; ELSE OPTION CLEAR=KEEP_FLOF);
+    IF(SUM(RPS_STG,2) > CNT, G_CORD=G_CORD+4));

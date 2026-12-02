@@ -1,5 +1,5 @@
 *++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-* Copyright (C) 2000-2024 Energy Technology Systems Analysis Programme (ETSAP)
+* Copyright (C) 2000-2026 Energy Technology Systems Analysis Programme (ETSAP)
 * This file is part of the IEA-ETSAP TIMES model generator, licensed
 * under the GNU General Public License v3.0 (see file NOTICE-GPLv3.txt).
 *=============================================================================*
@@ -19,6 +19,8 @@ $IF %1==CORE $GOTO CORE
 *-----------------------------------------------------------------------------
 * Overall OBJ linear combination of the regional objs (which are built from rest)
     EQ_OBJ
+* Optional patch for index ordering of flow variables (must be at top)
+    EQN_CORDIX
 
 $IFI %STAGES%==YES
     EQ_EXPOBJ, EQ_UPDEV, %EQ%_SOBJ, %EQ%_ROBJ
@@ -204,13 +206,12 @@ $LABEL UCDONE
     EQN_BLND
 
 *-----------------------------------------------------------------------------
-* damages
+* damages, retirements, spines
 *-----------------------------------------------------------------------------
 $IF DEFINED DAM_COST
 $IF NOT %DAMAGE%==NO  %EQ%_DAMAGE, %EQ%_OBJDAM
-
 $IF DEFINED VNRET     %EQ%_DSCRET, %EQ%_CUMRET, %EQ%L_SCAP, %EQ%L_REFIT
 $IFI %SPINES%==YES    %EQ%_OBW1
 
-* [AL] Commented out the end of MODEL statement - now in maindrvx.mod
+* Commented out the end of MODEL statement - now in maindrv.mod
 */;

@@ -1,5 +1,5 @@
 *++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-* Copyright (C) 2000-2023 Energy Technology Systems Analysis Programme (ETSAP)
+* Copyright (C) 2000-2026 Energy Technology Systems Analysis Programme (ETSAP)
 * This file is part of the IEA-ETSAP TIMES model generator, licensed
 * under the GNU General Public License v3.0 (see file NOTICE-GPLv3.txt).
 *=============================================================================*
@@ -16,6 +16,7 @@ $IFI %MERGE%==YES    $EXIT
 *-----------------------------------------------------------------------------
 * Overall OBJ linear combination of the regional objs (which are built from rest)
     EQ_OBJ
+    EQN_CORDIX
 
 * Fixed Costs
     EQ_ANNFIX
@@ -31,7 +32,7 @@ $IFI %MERGE%==YES    $EXIT
 *-----------------------------------------------------------------------------
 $ SET OBJANN NO
 $ BATINCLUDE mod_equa.mod CORE
-$ IF %MACRO%==Yes $GOTO MLF 
+$ IF %MACRO%==Yes $GOTO MLF
 *---------------------------------------------------------------------
 * MACRO equations
 *---------------------------------------------------------------------

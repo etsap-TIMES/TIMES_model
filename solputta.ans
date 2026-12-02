@@ -1,5 +1,5 @@
 *++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-* Copyright (C) 2025 IEA-ETSAP.  Licensed under GPLv3 (see file NOTICE-GPLv3.txt).
+* Copyright (C) 2026 IEA-ETSAP.  Licensed under GPLv3 (see file NOTICE-GPLv3.txt).
 *---------------------------------------------------------------------
 * SOLPUTTA.ANS
 *
@@ -14,7 +14,7 @@ $IF %SCUM%==1 SOW(W)=AUXSOW(W);
 $IF NOT %SOLVEDA%==1
 $IFI NOT %STAGES%==YES $SHIFT SHIFT SHIFT
 $SETLOCAL ITEM2 ',ITEM'
-$IF %1==S $SETLOCAL ITEM2 ''
+$IF %1==S $SETLOCAL ITEM2 
 *---------------------------------------------------------------------
 * reconstruct variable levels and marginals for those eliminated by the REDUCE option
 
@@ -140,8 +140,12 @@ $ BATINCLUDE solsubta.ans PUTI6 "(RPC_IRE(R,P,C,'EXP')*RPCS_VAR(R,P,C,S))" EQIRE
 $ BATINCLUDE solsubta.ans PUTI6 "(RPC_IRE(R,P,C,'IMP')*RPCS_VAR(R,P,C,S))" EQIRE_IMP 'R.TL' 'P.TL' 'C.TL' "' '"  'S.TL' '.M'  NV_FLOL(%3R,T,P,C,S) (%3R,TT,P,C,S) (%3R,TT(T--ORD(T)),P,C,S)
 
 * ELC supply by source
+  TRACKP(RP_FLO(R,P))$SUM(TOP(R,P,C,'OUT')$NRGELC(R,C),1) = YES;
+  OPTION CLEAR=KEEP_FLOF; KEEP_FLOF(RPC_SPG(TRACKP,C)) = YES;
+  KEEP_FLOF(RPC(R,P,C)) $= SUM(RPC_IRE(RPC,IE),1)$NRGELC(R,C);
   OPTION CLEAR=NV_FLOL; OPTION PUTI7 < %1PAR_EOUT; NV_FLOL(%3R,T,P,C,ANNUAL)$PUTI7(%3R,T,P,C)=SUM(YK(T,V)$%1PAR_EOUT(%3R,V,T,P,C),%1PAR_EOUT(%3R,V,T,P,C));
 $ BATINCLUDE solsubta.ans PUTI6 KEEP_FLOF(R,P,C) ELC- 'R.TL' 'P.TL' C.TL  "''"  "''"  'BY-SRC'  NV_FLOL(%3R,T,P,C,'ANNUAL') (%3R,TT,P,C,ANNUAL) (%3R,TT(T--ORD(T)),P,C,ANNUAL)
+  OPTION CLEAR=TRACKP, CLEAR=KEEP_FLOF;
 
 *---------------------------------------------------------------------
 * Output of VAR_CAP, units of capacity
